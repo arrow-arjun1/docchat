@@ -9,3 +9,4 @@ data/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+GUIDE-FOR-YOU.md
