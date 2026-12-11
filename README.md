@@ -29,6 +29,11 @@ No database server is needed: data lives in one SQLite file in `data/`.
 
 **Free-tier note:** Google's free Gemini tier has daily request limits. If they are reached, the app says so clearly; a key with billing enabled removes the limit.
 
+### Deploying (Render)
+
+`render.yaml` defines one free web service: Render builds with `npm ci && npm run build` and runs `npm run serve`. Next.js listens on Render's `PORT`, and the API stays on an internal port (`API_PORT`, default 4000). In Render: **New → Blueprint**, pick this repo, paste `GEMINI_API_KEY` when asked (`JWT_SECRET` is generated automatically).
+The free plan sleeps when idle (the first request takes ~1 minute) and has no persistent disk, so accounts and documents reset when the service restarts. That's fine for a demo; production needs a persistent disk or Postgres.
+
 ---
 
 ## How it works
