@@ -10,7 +10,9 @@ function env(name: string, fallback?: string): string {
 const isTest = process.env.NODE_ENV === "test";
 
 export const config = {
-  port: Number(env("PORT", "4000")),
+  // Not PORT: hosts like Render give PORT to the public web server (Next.js), which forwards /api here.
+  port: Number(env("API_PORT", "4000")),
+  host: env("API_HOST", "127.0.0.1"),
   dataDir: path.resolve(env("DATA_DIR", path.join(process.cwd(), "..", "data"))),
   // A random fallback means sessions reset on restart: fine for local use, set JWT_SECRET in production.
   jwtSecret: env("JWT_SECRET", isTest ? "test-secret" : ""),

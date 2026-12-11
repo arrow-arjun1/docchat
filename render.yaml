@@ -1,0 +1,16 @@
+# Render Blueprint: one free web service running both the Next.js site and the Express API.
+services:
+  - type: web
+    name: docchat
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEY
+        sync: false # you paste this in Render's dashboard; it never goes in the repo
+      - key: JWT_SECRET
+        generateValue: true

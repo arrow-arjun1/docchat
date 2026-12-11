@@ -12,6 +12,8 @@ export function createApp(db: DB, llm: LLMProvider) {
   const ingestor = new Ingestor(db, llm);
   const app = express();
   app.disable("x-powered-by");
+  // Behind a host proxy and Next.js, so the client IP (used for login rate limits) is in X-Forwarded-For.
+  if (process.env.NODE_ENV === "production") app.set("trust proxy", true);
   app.use(helmet());
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
