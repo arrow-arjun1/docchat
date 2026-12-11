@@ -5,6 +5,7 @@ import { answerQuestion, HistoryTurn } from "../answer.js";
 import type { DB } from "../db.js";
 import { tx } from "../db.js";
 import type { LLMProvider } from "../llm/index.js";
+import { QuotaError } from "../llm/gemini.js";
 
 const Ask = z.object({
   conversationId: z.string().nullish(),
@@ -74,7 +75,8 @@ export function chatRouter(db: DB, llm: LLMProvider) {
       answer = await answerQuestion(db, llm, userId, question, history, documentIds ?? undefined);
     } catch (e) {
       console.error("[chat] answer failed:", e);
-      return res.status(502).json({ error: "The AI service didn't respond. Please try again in a moment.", conversationId });
+      const quota = e instanceof QuotaError;
+      return res.status(quota ? 429 : 502).json({ error: quota ? e.message : "The AI service didn't respond. Please try again in a moment.", conversationId });
     }
 
     const userMsg = { id: crypto.randomUUID(), role: "user", content: question, status: null, citations: null };

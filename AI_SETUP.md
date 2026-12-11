@@ -21,3 +21,5 @@ Dumping pdfjs's raw output showed why: **pdfjs inserts synthetic whitespace item
 Lesson: the AI's assumptions about a library's output were plausible and wrong. Only a test using *real library output* caught it.
 
 **Second, smaller one:** the browser test found that the first question in a new chat failed with "expected string, received null". The frontend sent `conversationId: null`, and the backend schema only accepted a string or a missing field. Both sides passed their own type checks. Only an end-to-end run caught it. A regression test was added.
+
+**Third: outdated knowledge.** The AI's first version called `gemini-2.5-flash` through Google's native endpoint. A live check showed the model was retired for new users, and that the key format worked most simply as a Bearer token on Gemini's OpenAI-compatible endpoint. Testing against the real API, rather than trusting the AI's memory of it, caught both. The default is now `gemini-flash-lite-latest`, an alias that tracks the current model. It was chosen because the free tier allowed only 20 requests a day on the larger model.

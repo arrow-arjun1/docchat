@@ -27,6 +27,8 @@ Open http://localhost:3000, create an account and upload a document. The `sample
 
 No database server is needed: data lives in one SQLite file in `data/`.
 
+**Free-tier note:** Google's free Gemini tier has daily request limits. If they are reached, the app says so clearly; a key with billing enabled removes the limit.
+
 ---
 
 ## How it works
@@ -54,7 +56,7 @@ Processing runs in the background. The UI shows *Processing → Ready / Failed* 
    - semantic: cosine similarity between embeddings
    - keyword: BM25 over FTS5. This catches exact figures, codes and names that embeddings blur.
    - merged with reciprocal-rank fusion. The top 8 passages are sent to the model.
-3. The model (`gemini-2.5-flash`, temperature 0) must return JSON: `answered` or `not_found`, an answer with `[n]` markers, and **for each cited source, a quote copied word for word**.
+3. The model (`gemini-flash-lite-latest`, temperature 0) must return JSON: `answered` or `not_found`, an answer with `[n]` markers, and **for each cited source, a quote copied word for word**.
 4. **Verification:** the server checks that each quote really appears in the passage it cites. The check ignores case and punctuation and allows `...` gaps.
    - A citation whose quote isn't found is dropped, and so is any sentence that relied only on it.
    - If *no* citation verifies, the answer is **not shown**. The user gets "I couldn't verify an answer" plus the closest passages to read themselves.

@@ -18,7 +18,7 @@ export const config = {
   // "gemini" (real) or "fake" (deterministic offline provider used by tests)
   llmProvider: env("LLM_PROVIDER", isTest ? "fake" : "gemini"),
   geminiApiKey: process.env.GEMINI_API_KEY ?? "",
-  geminiChatModel: env("GEMINI_CHAT_MODEL", "gemini-2.5-flash"),
+  geminiChatModel: env("GEMINI_CHAT_MODEL", "gemini-flash-lite-latest"),
   geminiEmbedModel: env("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
   embedDim: 768,
   maxUploadBytes: 25 * 1024 * 1024,

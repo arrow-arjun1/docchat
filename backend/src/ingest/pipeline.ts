@@ -1,6 +1,7 @@
 import type { DB } from "../db.js";
 import { tx } from "../db.js";
 import type { LLMProvider } from "../llm/index.js";
+import { QuotaError } from "../llm/gemini.js";
 import { chunkPages } from "./chunk.js";
 import { extract, ExtractionError, Kind } from "./extract.js";
 
@@ -95,7 +96,7 @@ export class Ingestor {
   private fail(job: IngestJob, e: unknown) {
     if (!this.current(job)) return;
     const message =
-      e instanceof ExtractionError
+      e instanceof ExtractionError || e instanceof QuotaError
         ? e.message
         : "Something went wrong while processing this file. Please try uploading it again.";
     if (!(e instanceof ExtractionError)) console.error(`[ingest] ${job.documentId}:`, e);
